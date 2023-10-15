@@ -1,0 +1,51 @@
+<div class="container">
+    <div class="card col-md-6 offset-3 mt-2">
+        <div class="card">
+            <div class="card-header">Nouveau Client</div>
+            <div class="card-body">
+                <div *ngIf="newClientFormGroup">
+                    <form [formGroup]="newClientFormGroup" (ngSubmit)="gestionSaveClient()">
+                        <div class="mb-3">
+                            <label for="" class="form-label">Nom:</label>
+                            <input type="text" formControlName="nom" class="form-control">
+
+                            <span class="text-danger" *ngIf="newClientFormGroup.controls['nom'].touched
+                                && newClientFormGroup.controls['nom'].errors
+                                && newClientFormGroup.controls['nom'].errors!['required']">
+                                Le nom est obligatoire
+                            </span>
+
+                        </div>
+                        <div class="mb-3">
+                            <label for="" class="form-label">Prenom:</label>
+                            <input type="text" formControlName="prenom" class="form-control">
+
+                            <span class="text-danger" *ngIf="newClientFormGroup.controls['prenom'].touched
+                            && newClientFormGroup.controls['prenom'].errors
+                            && newClientFormGroup.controls['prenom'].errors!['minlength']">
+                                Le prenom doit contenir au moins 3 caractères
+                            </span>
+
+                        </div>
+                        <div class="mb-3">
+                            <label for="" class="form-label">Email:</label>
+                            <input type="email" formControlName="email" class="form-control">
+
+                            <span class="text-danger" *ngIf="newClientFormGroup.controls['email'].touched
+                            && newClientFormGroup.controls['email'].errors
+                            && newClientFormGroup.controls['email'].errors!['required']">
+                                Email n'est pas valid
+                            </span>
+
+                        </div>
+                        <button [disabled]="!newClientFormGroup.valid" class="btn btn-info">
+                            Enregistrer
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
