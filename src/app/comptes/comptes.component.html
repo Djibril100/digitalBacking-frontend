@@ -1,1 +1,96 @@
-<p>comptes works!</p>
+<div class="container mt-3">
+    <div class="row">
+        <div class="col col-md-6">
+            <div class="card">
+                <div class="card-header">Les Comptes</div>
+                <div class="card-body">
+                    <form action="" [formGroup]="comptesFormGroup" (ngSubmit)="gestionRechercheComptes()">
+
+                        <div class="input-group">
+                            <label for="" class="input-group-text">Id Compte :</label>
+                            <input type="text" class="form-control" formControlName="idCompte">
+                            <button class="btn btn-info">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+
+                    </form>
+                    <ng-container *ngIf="comptes | async as compte">
+                        <div class="mb-2">
+                            <label for="">Id Compte : </label>
+                            <label for=""><strong> {{compte.idCompte}}</strong></label>
+                        </div>
+                        <div class="mb-2">
+                            <label for="">Montant : </label>
+                            <label for=""><strong> {{compte.solde | number: '1.2-2'}}</strong></label>
+                        </div>
+                        <table class="table table-striped table-hover">
+                            <thead class="table-primary">
+                                <th>Id</th>
+                                <th>Date</th>
+                                <th>Montant</th>
+                                <th>Type</th>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let op of compte.operationsDTO">
+                                    <td>{{op.id}}</td>
+                                    <td>{{op.dateOperation | date: "dd-MM-yyyy HH-mm-ss"}}</td>
+                                    <td class="text-end">{{op.montant | number: '1.2-2'}}</td>
+                                    <td>{{op.typeOperation}}</td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+                        <ul class="nav nav-pills">
+                            <li *ngFor="let item of [].constructor(compte.totalPages); let page=index">
+                                <a (click)="nextPage(page)"
+                                    [ngClass]="page==currentPage? 'btn-info' : 'btn-ouline-info' "
+                                    class="btn ms-2 mt-2">{{page}}</a>
+                            </li>
+                        </ul>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+        <div class="col col-md-6">
+            <div class="card" *ngIf="comptes">
+                <div class="card-header">Les Opérations du Compte</div>
+                <div class="card-body">
+                    <form [formGroup]="operationsFormGroup" method="post" (ngSubmit)="gestionOperationsCompte()">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" formControlName="typeOperation" value="DEBIT">
+                            <label class="form-check-label">DEBIT : </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" formControlName="typeOperation" value="CREDIT">
+                            <label class="form-check-label">CREDIT : </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" formControlName="typeOperation"
+                                value="VIREMENT">
+                            <label class="form-check-label">VIREMENT : </label>
+                        </div>
+                        <div class="mb-3" *ngIf="operationsFormGroup.value.typeOperation=='VIREMENT'">
+                            <label for="compteDestination" class="form-label clickable-label">Compte de destination :
+                            </label>
+                            <input type="text" class="form-control" formControlName="compteDestination">
+                        </div>
+                        <div class="mb-3">
+                            <label for="" class="form-label">Montant : </label>
+                            <input type="text" class="form-control" formControlName="montantOperation">
+                        </div>
+                        <div class="mb-3">
+                            <label for="" class="form-label">Description : </label>
+                            <input type="text" class="form-control" formControlName="descriptionOperation">
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <button class="btn btn-danger">Valider l'opération</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

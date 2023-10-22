@@ -35,10 +35,26 @@ export class ClientsComponent implements OnInit {
       .pipe(
         catchError(error => {
           this.errorMessage = error.message;
-          return throwError(error);
+          return throwError(() => error);
         })
       );
   }
+
+  /*gestionRechercheClients2() {
+    let keyWord = this.formulaireDeRecherche?.value.motCle;
+    this.clientService.rechercheClients(keyWord)
+      .subscribe({
+        next : (data)=>{
+          this.clients = data;
+        },
+        error : (err)=>{
+          this.errorMessage = err.message;
+        }
+      }
+       
+      );
+}*/
+
 
   gestionDeleteClient(client: Client) {
     let confirmation = confirm("Etes-vous sûre de vouloir supprimer ?");
